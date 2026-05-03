@@ -18,13 +18,13 @@ export class AuthService {
 
   register(email: string, displayName: string, password: string) {
     return this.http
-      .post<AuthResponse>('/api/auth/register', { email, displayName, password })
+      .post<AuthResponse>('http://localhost:8080/api/auth/register', { email, displayName, password })
       .pipe(tap((r) => this.setToken(r.accessToken)));
   }
 
   login(email: string, password: string) {
     return this.http
-      .post<AuthResponse>('/api/auth/login', { email, password })
+      .post<AuthResponse>('http://localhost:8080/api/auth/login', { email, password })
       .pipe(tap((r) => this.setToken(r.accessToken)));
   }
 
