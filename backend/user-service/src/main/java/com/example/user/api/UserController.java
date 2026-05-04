@@ -44,7 +44,7 @@ public class UserController {
     return ResponseEntity.status(HttpStatus.CREATED).build();
   }
 
-  @GetMapping("/me")
+  @GetMapping("/get")
   public ResponseEntity<UserDto> me(org.springframework.security.core.Authentication auth) {
     Long userId = userId(auth);
     if (userId == null) return ResponseEntity.status(401).build();
